@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sire-k.com/sitemap.xml
+
+# Security and admin areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /.env
+Disallow: /config/
+
+# Staging and development
+Disallow: /staging/
+Disallow: /dev/
+Disallow: /test/
