@@ -19,6 +19,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GlassCard } from '@/components/common/GlassCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { WaterBorder } from '@/components/common/WaterBorder';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/lib/seo';
 
@@ -197,6 +198,7 @@ export function About() {
               </p>
             </motion.div>
           </div>
+          <WaterBorder theme="gradient" />
         </section>
 
         {/* Mission & Vision */}
@@ -255,6 +257,7 @@ export function About() {
               </motion.div>
             </div>
           </div>
+          <WaterBorder theme="violet" />
         </section>
 
         {/* Values */}
@@ -293,6 +296,7 @@ export function About() {
               })}
             </div>
           </div>
+          <WaterBorder theme="blue" />
         </section>
 
         {/* Timeline */}
@@ -334,6 +338,7 @@ export function About() {
               </div>
             </div>
           </div>
+          <WaterBorder theme="emerald" />
         </section>
 
         {/* How We Work */}
@@ -402,6 +407,7 @@ export function About() {
               </Tabs>
             </div>
           </div>
+          <WaterBorder theme="violet" />
         </section>
 
         {/* Team Leadership */}
@@ -440,6 +446,7 @@ export function About() {
               ))}
             </div>
           </div>
+          <WaterBorder theme="blue" />
         </section>
 
         {/* CTA Section */}
@@ -467,6 +474,7 @@ export function About() {
               </div>
             </GlassCard>
           </div>
+          <WaterBorder theme="gradient" />
         </section>
       </main>
     </>

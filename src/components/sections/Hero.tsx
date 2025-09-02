@@ -1,4 +1,4 @@
-import { ArrowRight, Play, Shield, Zap, Users } from 'lucide-react';
+import { ArrowRight, Play, Shield, Zap, Users, Monitor, Cable } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -14,8 +14,8 @@ const stats = [
 
 const floatingElements = [
   { icon: Shield, className: 'top-20 right-20 animate-float', delay: 0 },
-  { icon: Zap, className: 'top-40 left-10 animate-float', delay: 1 },
-  { icon: Users, className: 'bottom-32 right-10 animate-float', delay: 2 },
+  { icon: Monitor, className: 'top-40 left-10 animate-float', delay: 1 },
+  { icon: Cable, className: 'bottom-32 right-10 animate-float', delay: 2 },
 ];
 
 export function Hero() {
@@ -128,7 +128,7 @@ export function Hero() {
       </div>
       
       {/* Water border */}
-      <WaterBorder color="rgba(139, 92, 246, 0.3)" />
+      <WaterBorder theme="gradient" />
     </section>
   );
 }

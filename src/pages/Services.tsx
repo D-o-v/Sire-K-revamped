@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GlassCard } from '@/components/common/GlassCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { WaterBorder } from '@/components/common/WaterBorder';
 
 const services = {
   vess: {
@@ -125,6 +126,7 @@ export function Services() {
               description="Choose the right solution for your business needs, or implement both for comprehensive digital transformation."
             />
           </div>
+          <WaterBorder theme="violet" />
         </section>
 
         {/* Services Detail */}
@@ -173,9 +175,7 @@ export function Services() {
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                         </Link>
-                        <Button variant="outline">
-                          Download Datasheet
-                        </Button>
+
                       </div>
                     </motion.div>
 
@@ -213,6 +213,7 @@ export function Services() {
               );
             })}
           </div>
+          <WaterBorder theme="emerald" />
         </section>
 
         {/* Comparison Section */}
@@ -302,6 +303,7 @@ export function Services() {
               </Tabs>
             </div>
           </div>
+          <WaterBorder theme="blue" />
         </section>
 
         {/* CTA Section */}
@@ -319,13 +321,12 @@ export function Services() {
                       Schedule Consultation
                     </Button>
                   </Link>
-                  <Button variant="outline" size="lg">
-                    Download Case Studies
-                  </Button>
+
                 </div>
               </div>
             </GlassCard>
           </div>
+          <WaterBorder theme="gradient" />
         </section>
       </main>
     </>

@@ -14,6 +14,7 @@ import {
 import { ContactForm } from '@/components/forms/ContactForm';
 import { GlassCard } from '@/components/common/GlassCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { WaterBorder } from '@/components/common/WaterBorder';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -37,19 +38,11 @@ const contactMethods = [
     gradient: 'from-emerald-500 to-green-500',
   },
   {
-    icon: MessageSquare,
-    title: 'Live Chat',
-    description: 'Real-time support available',
-    value: 'Start Chat',
-    action: '#',
-    gradient: 'from-violet-500 to-purple-500',
-  },
-  {
     icon: Calendar,
     title: 'Book a Demo',
     description: '30-minute solution walkthrough',
     value: 'Schedule Now',
-    action: '#',
+    action: '/contact',
     gradient: 'from-orange-500 to-red-500',
   },
 ];
@@ -166,12 +159,13 @@ export function Contact() {
               </p>
             </motion.div>
           </div>
+          <WaterBorder theme="gradient" />
         </section>
 
         {/* Contact Methods */}
         <section className="py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center max-w-4xl mx-auto">
               {contactMethods.map((method, index) => {
                 const Icon = method.icon;
                 return (
@@ -190,9 +184,13 @@ export function Contact() {
                       <Button
                         variant="outline"
                         className="w-full"
-                        onClick={() => method.action.startsWith('mailto:') || method.action.startsWith('tel:') 
-                          ? window.location.href = method.action 
-                          : null}
+                        onClick={() => {
+                          if (method.action.startsWith('mailto:') || method.action.startsWith('tel:')) {
+                            window.location.href = method.action;
+                          } else if (method.action.startsWith('/')) {
+                            window.location.href = method.action;
+                          }
+                        }}
                       >
                         {method.value}
                       </Button>
@@ -202,6 +200,7 @@ export function Contact() {
               })}
             </div>
           </div>
+          <WaterBorder theme="blue" />
         </section>
 
         {/* Main Contact Form */}
@@ -305,6 +304,7 @@ export function Contact() {
               </motion.div>
             </div>
           </div>
+          <WaterBorder theme="emerald" />
         </section>
 
         {/* FAQ Section */}
@@ -332,6 +332,7 @@ export function Contact() {
               ))}
             </div>
           </div>
+          <WaterBorder theme="violet" />
         </section>
       </main>
     </>

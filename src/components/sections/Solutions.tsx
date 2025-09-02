@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { GlassCard } from '@/components/common/GlassCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
+import { WaterBorder } from '@/components/common/WaterBorder';
 
 const solutions = [
   {
@@ -137,6 +138,9 @@ export function Solutions() {
           </GlassCard>
         </motion.div>
       </div>
+      
+      {/* Water border */}
+      <WaterBorder theme="blue" />
     </section>
   );
 }

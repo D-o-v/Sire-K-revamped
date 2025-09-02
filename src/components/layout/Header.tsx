@@ -82,11 +82,6 @@ export function Header() {
             >
               <ThemeIcon className="h-5 w-5" />
             </Button>
-            <Link to="/contact">
-              <Button variant="gradient" className="magnetic-button">
-                Get Started
-              </Button>
-            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -131,13 +126,7 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
-              <div className="px-3 pt-2">
-                <Link to="/contact" onClick={() => setIsOpen(false)}>
-                  <Button variant="gradient" className="w-full">
-                    Get Started
-                  </Button>
-                </Link>
-              </div>
+
             </div>
           </div>
         )}

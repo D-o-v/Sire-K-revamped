@@ -2,10 +2,18 @@ import { motion } from 'framer-motion';
 
 interface WaterBorderProps {
   className?: string;
-  color?: string;
+  theme?: 'violet' | 'blue' | 'emerald' | 'gradient';
 }
 
-export function WaterBorder({ className = '', color = '#3b82f6' }: WaterBorderProps) {
+export function WaterBorder({ className = '', theme = 'violet' }: WaterBorderProps) {
+  const colors = {
+    violet: 'rgba(139, 92, 246, 0.2)',
+    blue: 'rgba(59, 130, 246, 0.2)',
+    emerald: 'rgba(16, 185, 129, 0.2)',
+    gradient: 'url(#waterGradient)'
+  };
+  
+  const color = colors[theme];
   return (
     <div className={`absolute bottom-0 left-0 right-0 overflow-hidden ${className}`}>
       <motion.svg
@@ -15,6 +23,13 @@ export function WaterBorder({ className = '', color = '#3b82f6' }: WaterBorderPr
         preserveAspectRatio="none"
         className="block water-animation"
       >
+        <defs>
+          <linearGradient id="waterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(139, 92, 246, 0.2)" />
+            <stop offset="50%" stopColor="rgba(59, 130, 246, 0.2)" />
+            <stop offset="100%" stopColor="rgba(16, 185, 129, 0.2)" />
+          </linearGradient>
+        </defs>
         {/* Main water wave */}
         <motion.path
           d="M0,40 C120,20 240,60 360,35 C480,10 600,55 720,30 C840,5 960,50 1080,25 C1140,12 1170,18 1200,15 L1200,80 L0,80 Z"
