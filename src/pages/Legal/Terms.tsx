@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { FileText, Scale, Shield, AlertTriangle, Clock, RefreshCw } from 'lucide-react';
 import { GlassCard } from '@/components/common/GlassCard';
 import { Badge } from '@/components/ui/badge';
@@ -174,7 +173,7 @@ export function Terms() {
         <section className="py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <div className="space-y-12">
-              {sections.map((section, index) => {
+              {sections.map((section) => {
                 const Icon = section.icon;
                 return (
                   <div key={section.id} id={section.id} className="scroll-mt-24">

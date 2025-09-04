@@ -1,7 +1,5 @@
-import { Helmet } from 'react-helmet-async';
 import { Shield, Eye, Lock, Database, Users, Clock } from 'lucide-react';
 import { GlassCard } from '@/components/common/GlassCard';
-import { SectionHeader } from '@/components/common/SectionHeader';
 import { Badge } from '@/components/ui/badge';
 import { SEOHead } from '@/lib/seo';
 
@@ -237,7 +235,7 @@ export function Privacy() {
         <section className="py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
             <div className="space-y-12">
-              {sections.map((section, index) => {
+              {sections.map((section) => {
                 const Icon = section.icon;
                 return (
                   <div key={section.id} id={section.id} className="scroll-mt-24">

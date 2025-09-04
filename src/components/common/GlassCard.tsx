@@ -14,36 +14,42 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
   ({ className, children, animated = true, hover = true, delay = 0, ...props }, ref) => {
     const { ref: scrollRef, isVisible } = useScrollReveal();
 
-    const MotionDiv = animated ? motion.div : 'div';
+    const baseClassName = cn(
+      'glass dark:glass-dark rounded-2xl p-6 transition-all duration-300',
+      hover && 'cursor-pointer',
+      className
+    );
 
-    const motionProps = animated
-      ? {
-          initial: { opacity: 0, y: 20 },
-          animate: isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
-          transition: { duration: 0.6, ease: 'easeOut', delay },
-          whileHover: hover
+    if (animated) {
+      return (
+        <motion.div
+          ref={scrollRef as any}
+          className={baseClassName}
+          initial={{ opacity: 0, y: 20 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, ease: 'easeOut', delay }}
+          whileHover={hover
             ? {
                 y: -5,
                 scale: 1.02,
                 transition: { duration: 0.2, ease: 'easeOut' },
               }
-            : undefined,
-        }
-      : {};
+            : undefined}
+          {...(props as any)}
+        >
+          {children}
+        </motion.div>
+      );
+    }
 
     return (
-      <MotionDiv
-        ref={animated ? scrollRef : ref}
-        className={cn(
-          'glass dark:glass-dark rounded-2xl p-6 transition-all duration-300',
-          hover && 'cursor-pointer',
-          className
-        )}
-        {...motionProps}
+      <div
+        ref={ref}
+        className={baseClassName}
         {...props}
       >
         {children}
-      </MotionDiv>
+      </div>
     );
   }
 );

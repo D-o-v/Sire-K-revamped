@@ -1,12 +1,9 @@
-import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { 
   Mail, 
   Phone, 
   Clock, 
   MapPin, 
-  MessageSquare,
   Calendar,
   Zap,
   Shield
@@ -17,7 +14,6 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { WaterBorder } from '@/components/common/WaterBorder';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { SEOHead } from '@/lib/seo';
 
 const contactMethods = [
@@ -90,12 +86,9 @@ const faqs = [
 ];
 
 export function Contact() {
-  const [submittedForm, setSubmittedForm] = useState(false);
-
-  const handleFormSubmit = async (data: any) => {
+  const handleFormSubmit = async () => {
     // Here you would integrate with your backend API
     await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
-    setSubmittedForm(true);
   };
 
   const structuredData = {

@@ -1,11 +1,9 @@
-import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { 
   Users, 
   Target, 
   Award, 
   Zap, 
-  Globe, 
   Shield, 
   ArrowRight,
   CheckCircle2,
@@ -15,7 +13,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GlassCard } from '@/components/common/GlassCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
@@ -360,7 +357,7 @@ export function About() {
                   ))}
                 </TabsList>
 
-                {process.map((phase, index) => {
+                {process.map((phase) => {
                   const Icon = phase.icon;
                   return (
                     <TabsContent

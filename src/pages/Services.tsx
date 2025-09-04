@@ -282,7 +282,7 @@ export function Services() {
                       { title: 'Discovery', icon: Users, description: 'Understand your requirements and current infrastructure' },
                       { title: 'Demo & Pilot', icon: Star, description: 'Experience the solution with real data and use cases' },
                       { title: 'Rollout', icon: Clock, description: 'Full deployment with ongoing support and optimization' },
-                    ].map((step, index) => {
+                    ].map((step) => {
                       const Icon = step.icon;
                       return (
                         <GlassCard key={step.title}>
