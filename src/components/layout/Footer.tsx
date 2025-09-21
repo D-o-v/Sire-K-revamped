@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, Clock, MapPin, Shield, Zap, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useLocation } from '@/hooks/useLocation';
 
 const footerLinks = {
   Solutions: [
@@ -16,6 +17,8 @@ const footerLinks = {
 };
 
 export function Footer() {
+  const location = useLocation();
+  
   return (
     <footer className="relative border-t border-white/10 bg-background/50">
       <div className="absolute inset-0 bg-gradient-to-br from-violet-600/5 via-blue-600/5 to-emerald-600/5" />
@@ -45,7 +48,7 @@ export function Footer() {
               </div>
               <div className="flex items-center space-x-1">
                 <MapPin className="h-3 w-3" />
-                <span>Lagos, NG</span>
+                <span>{location.city}, {location.country === 'Canada' ? 'CA' : 'NG'}</span>
               </div>
             </div>
           </div>

@@ -47,6 +47,9 @@ export default {
         'slide-up': 'slideUp 0.8s ease-out',
         'float': 'float 6s ease-in-out infinite',
         'gradient-shift': 'gradientShift 8s ease-in-out infinite',
+        'fade-in-scale': 'fadeInScale 4s ease-in-out infinite',
+        'draw-path': 'drawPath 2s ease-in-out infinite',
+        'float-shape': 'floatShape 6s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -64,6 +67,21 @@ export default {
         gradientShift: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
+        },
+        fadeInScale: {
+          '0%, 100%': { opacity: '0', transform: 'scale(0.8)' },
+          '20%, 80%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.1)' },
+        },
+        drawPath: {
+          '0%': { strokeDashoffset: '10', opacity: '0' },
+          '20%': { opacity: '1' },
+          '80%': { opacity: '1' },
+          '100%': { strokeDashoffset: '0', opacity: '0' },
+        },
+        floatShape: {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)', opacity: '0.1' },
+          '50%': { transform: 'translateY(-10px) rotate(5deg)', opacity: '0.2' },
         },
       },
       backdropBlur: {

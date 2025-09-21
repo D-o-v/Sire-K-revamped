@@ -15,50 +15,9 @@ import { WaterBorder } from '@/components/common/WaterBorder';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SEOHead } from '@/lib/seo';
+import { useLocation } from '@/hooks/useLocation';
 
-const contactMethods = [
-  {
-    icon: Mail,
-    title: 'Email Us',
-    description: 'Get a response within 4 hours',
-    value: 'contact@sire-k.com',
-    action: 'mailto:contact@sire-k.com',
-    gradient: 'from-blue-500 to-cyan-500',
-  },
-  {
-    icon: Phone,
-    title: 'Call Us',
-    description: 'Mon-Fri 9-18, Sat 10-16',
-    value: '+234 (0) 123-456-789',
-    action: 'tel:+2340123456789',
-    gradient: 'from-emerald-500 to-green-500',
-  },
-  {
-    icon: Calendar,
-    title: 'Book a Demo',
-    description: '30-minute solution walkthrough',
-    value: 'Schedule Now',
-    action: '/contact',
-    gradient: 'from-orange-500 to-red-500',
-  },
-];
 
-const offices = [
-  {
-    city: 'Lagos',
-    country: 'Nigeria',
-    address: 'Victoria Island Business District',
-    timezone: 'GMT+1',
-    isHQ: true,
-  },
-  {
-    city: 'London',
-    country: 'United Kingdom',
-    address: 'Canary Wharf Financial District',
-    timezone: 'GMT+0',
-    isHQ: false,
-  },
-];
 
 const businessHours = [
   { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM WAT' },
@@ -86,6 +45,35 @@ const faqs = [
 ];
 
 export function Contact() {
+  const location = useLocation();
+  
+  const contactMethods = [
+    {
+      icon: Mail,
+      title: 'Email Us',
+      description: 'Get a response within 4 hours',
+      value: 'contact@sire-k.com',
+      action: 'mailto:contact@sire-k.com',
+      gradient: 'from-blue-500 to-cyan-500',
+    },
+    {
+      icon: Phone,
+      title: 'Call Us',
+      description: 'Mon-Fri 9-18, Sat 10-16',
+      value: location.phone,
+      action: `tel:${location.phone.replace(/[^+\d]/g, '')}`,
+      gradient: 'from-emerald-500 to-green-500',
+    },
+    {
+      icon: Calendar,
+      title: 'Book a Demo',
+      description: '30-minute solution walkthrough',
+      value: 'Schedule Now',
+      action: '/contact',
+      gradient: 'from-orange-500 to-red-500',
+    },
+  ];
+
   const handleFormSubmit = async () => {
     // Here you would integrate with your backend API
     await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
@@ -97,10 +85,16 @@ export function Contact() {
     "mainEntity": {
       "@type": "Organization",
       "name": "Sire-K Consulting",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": location.address,
+        "addressLocality": location.city,
+        "addressCountry": location.country === 'Canada' ? 'CA' : 'NG'
+      },
       "contactPoint": [
         {
           "@type": "ContactPoint",
-          "telephone": "+234-XXX-XXXX",
+          "telephone": location.phone,
           "contactType": "customer service",
           "email": "contact@sire-k.com",
           "availableLanguage": "en",
@@ -120,7 +114,7 @@ export function Contact() {
     <>
       <SEOHead
         title="Contact Sire-K — Talk to Our Team"
-        description="Get in touch with Sire-K Consulting for VeSS voice security or Verev booking solutions. 4-hour response time, enterprise support available."
+        description={`Get in touch with Sire-K Consulting for VeSS voice security or Verev booking solutions. Located in ${location.city}, ${location.country}. 4-hour response time, enterprise support available.`}
         canonical="/contact"
         structuredData={structuredData}
       />
@@ -234,16 +228,14 @@ export function Contact() {
                     <h3 className="text-xl font-semibold">Our Offices</h3>
                   </div>
                   <div className="space-y-4">
-                    {offices.map((office) => (
-                      <div key={`${office.city}-${office.country}`} className="space-y-2">
-                        <div className="flex items-center space-x-2">
-                          <h4 className="font-semibold">{office.city}, {office.country}</h4>
-                          {office.isHQ && <Badge variant="glass" className="text-xs">HQ</Badge>}
-                        </div>
-                        <p className="text-sm text-muted-foreground">{office.address}</p>
-                        <p className="text-xs text-muted-foreground">{office.timezone}</p>
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2">
+                        <h4 className="font-semibold">{location.city}, {location.country}</h4>
+                        {location.isHQ && <Badge variant="glass" className="text-xs">HQ</Badge>}
                       </div>
-                    ))}
+                      <p className="text-sm text-muted-foreground">{location.address}</p>
+                      <p className="text-xs text-muted-foreground">{location.timezone}</p>
+                    </div>
                   </div>
                 </GlassCard>
 

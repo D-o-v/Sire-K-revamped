@@ -2,14 +2,14 @@ import { motion } from 'framer-motion';
 import { 
   Users, 
   Target, 
-  Award, 
   Zap, 
   Shield, 
   ArrowRight,
   CheckCircle2,
   Lightbulb,
   TrendingUp,
-  Clock
+  Clock,
+  MapPin
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -19,6 +19,7 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { WaterBorder } from '@/components/common/WaterBorder';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/lib/seo';
+import { useLocation } from '@/hooks/useLocation';
 
 const values = [
   {
@@ -70,26 +71,7 @@ const timeline = [
   },
 ];
 
-const team = [
-  {
-    name: 'Leadership Team',
-    role: 'Technology & Strategy',
-    bio: 'Experienced professionals in telecom security, cloud architecture, and enterprise solutions.',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face',
-  },
-  {
-    name: 'Engineering Team',
-    role: 'Development & Operations',
-    bio: 'Expert engineers specializing in scalable voice infrastructure and AI-powered systems.',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face',
-  },
-  {
-    name: 'Product Team',
-    role: 'Innovation & Design',
-    bio: 'Product strategy experts with deep experience in telecommunications and hospitality technology.',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face',
-  },
-];
+
 
 const process = [
   {
@@ -143,6 +125,8 @@ const process = [
 ];
 
 export function About() {
+  const location = useLocation();
+  
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
@@ -402,7 +386,45 @@ export function About() {
           <WaterBorder theme="violet" />
         </section>
 
+        {/* Office Location */}
+        <section className="py-24">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              title="Our Location"
+              description="Visit us at our office or get in touch to discuss your project."
+            />
 
+            <div className="mt-16 max-w-2xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <GlassCard className="text-center">
+                  <div className="flex items-center justify-center mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center">
+                      <MapPin className="h-8 w-8 text-white" />
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-center space-x-2">
+                      <h3 className="text-2xl font-bold">{location.city}, {location.country}</h3>
+                      {location.isHQ && <Badge variant="glass">Headquarters</Badge>}
+                    </div>
+                    <p className="text-muted-foreground">{location.address}</p>
+                    <div className="flex items-center justify-center space-x-4 text-sm text-muted-foreground">
+                      <span>{location.timezone}</span>
+                      <span>•</span>
+                      <span>{location.phone}</span>
+                    </div>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            </div>
+          </div>
+          <WaterBorder theme="blue" />
+        </section>
 
         {/* CTA Section */}
         <section className="py-24">

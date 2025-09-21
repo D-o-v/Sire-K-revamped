@@ -1,151 +1,192 @@
-import { Smartphone, Shield, AlertTriangle, CheckCircle, Eye, Zap, Calendar, Bot, MessageSquare, ArrowRight, Wifi, Lock } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Smartphone, Shield, AlertTriangle, CheckCircle, Eye, Zap, Calendar, Bot, MessageSquare, Users, Building2, Headphones, Lock, Wifi, ArrowRight } from 'lucide-react';
 
-// Story elements: Phone → Message/Call → Security Check → Flag/Allow → Track
-const storyElements = [
-  // Step 1: Phone origination
-  { icon: Smartphone, x: '8%', y: '25%', size: 'w-8 h-8', color: 'text-blue-500', opacity: 0.7 },
-  
-  // Step 2: Communication flow (messages/calls)
-  { icon: MessageSquare, x: '25%', y: '20%', size: 'w-6 h-6', color: 'text-cyan-500', opacity: 0.6 },
-  { icon: Wifi, x: '35%', y: '30%', size: 'w-5 h-5', color: 'text-teal-400', opacity: 0.5 },
-  
-  // Step 3: Security monitoring center
-  { icon: Shield, x: '50%', y: '25%', size: 'w-10 h-10', color: 'text-indigo-600', opacity: 0.8 },
-  { icon: Eye, x: '48%', y: '35%', size: 'w-6 h-6', color: 'text-purple-500', opacity: 0.6 },
-  
-  // Step 4: Decision points (flag/allow)
-  { icon: AlertTriangle, x: '70%', y: '20%', size: 'w-7 h-7', color: 'text-orange-500', opacity: 0.7 },
-  { icon: CheckCircle, x: '70%', y: '35%', size: 'w-7 h-7', color: 'text-emerald-500', opacity: 0.7 },
-  
-  // Step 5: Tracking and monitoring
-  { icon: Zap, x: '85%', y: '25%', size: 'w-6 h-6', color: 'text-yellow-500', opacity: 0.6 },
-  
-  // Verev booking elements (separate story)
-  { icon: Calendar, x: '15%', y: '70%', size: 'w-8 h-8', color: 'text-emerald-600', opacity: 0.7 },
-  { icon: Bot, x: '35%', y: '75%', size: 'w-7 h-7', color: 'text-teal-600', opacity: 0.6 },
-  { icon: CheckCircle, x: '55%', y: '70%', size: 'w-6 h-6', color: 'text-green-500', opacity: 0.6 },
+// Multiple storylines with human elements
+const storylines = [
+  {
+    id: 'vess-flow',
+    name: 'VeSS Security Flow',
+    elements: [
+      { icon: Users, x: 5, y: 15, size: 'w-6 h-6', delay: 0, duration: 4 },
+      { icon: Smartphone, x: 15, y: 20, size: 'w-7 h-7', delay: 0.5, duration: 4 },
+      { icon: MessageSquare, x: 30, y: 18, size: 'w-5 h-5', delay: 1, duration: 4 },
+      { icon: Wifi, x: 45, y: 22, size: 'w-6 h-6', delay: 1.5, duration: 4 },
+      { icon: Shield, x: 60, y: 20, size: 'w-8 h-8', delay: 2, duration: 4 },
+      { icon: Eye, x: 75, y: 18, size: 'w-6 h-6', delay: 2.5, duration: 4 },
+      { icon: CheckCircle, x: 90, y: 20, size: 'w-7 h-7', delay: 3, duration: 4 },
+    ],
+    paths: [
+      { from: [15, 20], to: [30, 18], delay: 1 },
+      { from: [30, 18], to: [45, 22], delay: 1.5 },
+      { from: [45, 22], to: [60, 20], delay: 2 },
+      { from: [60, 20], to: [75, 18], delay: 2.5 },
+      { from: [75, 18], to: [90, 20], delay: 3 },
+    ]
+  },
+  {
+    id: 'verev-flow',
+    name: 'Verev Booking Flow',
+    elements: [
+      { icon: Users, x: 10, y: 75, size: 'w-6 h-6', delay: 0, duration: 3.5 },
+      { icon: Calendar, x: 25, y: 78, size: 'w-7 h-7', delay: 0.5, duration: 3.5 },
+      { icon: Bot, x: 45, y: 76, size: 'w-6 h-6', delay: 1, duration: 3.5 },
+      { icon: Building2, x: 65, y: 78, size: 'w-7 h-7', delay: 1.5, duration: 3.5 },
+      { icon: CheckCircle, x: 85, y: 76, size: 'w-6 h-6', delay: 2, duration: 3.5 },
+    ],
+    paths: [
+      { from: [25, 78], to: [45, 76], delay: 1 },
+      { from: [45, 76], to: [65, 78], delay: 1.5 },
+      { from: [65, 78], to: [85, 76], delay: 2 },
+    ]
+  },
+  {
+    id: 'threat-detection',
+    name: 'Threat Detection',
+    elements: [
+      { icon: Smartphone, x: 8, y: 45, size: 'w-6 h-6', delay: 0, duration: 5 },
+      { icon: AlertTriangle, x: 25, y: 42, size: 'w-7 h-7', delay: 1, duration: 5 },
+      { icon: Shield, x: 45, y: 45, size: 'w-8 h-8', delay: 2, duration: 5 },
+      { icon: Lock, x: 65, y: 43, size: 'w-6 h-6', delay: 3, duration: 5 },
+      { icon: Headphones, x: 85, y: 45, size: 'w-7 h-7', delay: 4, duration: 5 },
+    ],
+    paths: [
+      { from: [8, 45], to: [25, 42], delay: 1 },
+      { from: [25, 42], to: [45, 45], delay: 2 },
+      { from: [45, 45], to: [65, 43], delay: 3 },
+      { from: [65, 43], to: [85, 45], delay: 4 },
+    ]
+  }
 ];
 
-// Flow lines connecting the story elements
-const flowPaths = [
-  // Main VeSS flow: Phone → Security → Decision → Track
-  { path: 'M 12,25 Q 30,22 48,25', stroke: 2, color: 'stroke-blue-400', opacity: 0.3 },
-  { path: 'M 52,25 Q 65,22 68,25', stroke: 2, color: 'stroke-indigo-400', opacity: 0.3 },
-  { path: 'M 72,25 Q 80,22 83,25', stroke: 2, color: 'stroke-purple-400', opacity: 0.3 },
-  
-  // Verev booking flow
-  { path: 'M 19,70 Q 30,68 33,75', stroke: 1.5, color: 'stroke-emerald-400', opacity: 0.3 },
-  { path: 'M 37,75 Q 48,72 53,70', stroke: 1.5, color: 'stroke-teal-400', opacity: 0.3 },
-];
+// Theme-aware colors
+const getThemeColors = () => ({
+  primary: 'text-blue-500/60 dark:text-blue-400/50',
+  secondary: 'text-indigo-500/60 dark:text-indigo-400/50',
+  accent: 'text-emerald-500/60 dark:text-emerald-400/50',
+  warning: 'text-orange-500/60 dark:text-orange-400/50',
+  success: 'text-green-500/60 dark:text-green-400/50',
+  pathStroke: 'stroke-blue-300/30 dark:stroke-blue-500/20',
+  shapeStroke: 'border-blue-200/20 dark:border-blue-600/15'
+});
 
-// Abstract artistic elements
+// Artistic shapes that don't interfere with content
 const artisticShapes = [
-  // Security monitoring circles
-  { type: 'circle', x: '45%', y: '20%', size: '140px', color: 'border-indigo-200', opacity: 0.15 },
-  { type: 'circle', x: '47%', y: '22%', size: '100px', color: 'border-purple-200', opacity: 0.1 },
-  
-  // Communication waves
-  { type: 'circle', x: '20%', y: '15%', size: '80px', color: 'border-cyan-200', opacity: 0.12 },
-  { type: 'circle', x: '22%', y: '17%', size: '60px', color: 'border-blue-200', opacity: 0.08 },
-  
-  // Decision diamonds
-  { type: 'square', x: '68%', y: '18%', size: '60px', rotation: '45deg', color: 'border-orange-200', opacity: 0.1 },
-  { type: 'square', x: '68%', y: '33%', size: '60px', rotation: '45deg', color: 'border-emerald-200', opacity: 0.1 },
-  
-  // Booking system elements
-  { type: 'square', x: '30%', y: '65%', size: '80px', rotation: '15deg', color: 'border-emerald-200', opacity: 0.08 },
-];
-
-// Graffiti-style artistic lines
-const graffittiLines = [
-  // Network connection lines
-  { path: 'M 0,40 Q 100,35 200,40 T 400,40', stroke: 1, color: 'stroke-slate-300', opacity: 0.15 },
-  { path: 'M 600,60 Q 700,55 800,60 T 1000,60', stroke: 1, color: 'stroke-slate-300', opacity: 0.12 },
-  
-  // Data flow curves
-  { path: 'M 100,80 Q 200,70 300,80 Q 400,90 500,80', stroke: 1.5, color: 'stroke-blue-200', opacity: 0.1 },
-  { path: 'M 500,20 Q 600,10 700,20 Q 800,30 900,20', stroke: 1.5, color: 'stroke-purple-200', opacity: 0.1 },
+  { type: 'circle', x: 2, y: 8, size: 60, rotation: 0 },
+  { type: 'square', x: 92, y: 12, size: 40, rotation: 45 },
+  { type: 'circle', x: 5, y: 85, size: 50, rotation: 0 },
+  { type: 'square', x: 88, y: 88, size: 35, rotation: 30 },
+  { type: 'circle', x: 95, y: 55, size: 45, rotation: 0 },
 ];
 
 export function AnimatedBackground() {
+  const [currentCycle, setCurrentCycle] = useState(0);
+  const colors = getThemeColors();
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentCycle(prev => (prev + 1) % storylines.length);
+    }, 8000); // Switch storyline every 8 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const activeStoryline = storylines[currentCycle];
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-      {/* Clean gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-indigo-50/20 to-purple-50/30 dark:from-blue-950/10 dark:via-indigo-950/5 dark:to-purple-950/10" />
+      {/* Subtle gradient that works with all themes */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/20 via-transparent to-indigo-50/20 dark:from-blue-950/10 dark:via-transparent dark:to-indigo-950/10" />
       
-      {/* Story elements - communication security flow */}
-      {storyElements.map((element, index) => {
+      {/* Animated storyline elements */}
+      {activeStoryline.elements.map((element, index) => {
         const Icon = element.icon;
+        const colorClass = index === 0 ? colors.accent : 
+                          index < 3 ? colors.primary : 
+                          index < 5 ? colors.secondary : colors.success;
+        
         return (
           <div
-            key={`story-${index}`}
-            className="absolute animate-pulse"
+            key={`${activeStoryline.id}-${index}`}
+            className={`absolute transition-all duration-1000 ease-in-out`}
             style={{
-              left: element.x,
-              top: element.y,
-              opacity: element.opacity,
-              animationDelay: `${index * 0.5}s`,
-              animationDuration: '3s'
+              left: `${element.x}%`,
+              top: `${element.y}%`,
+              animation: `fadeInScale ${element.duration}s ease-in-out ${element.delay}s infinite`,
             }}
           >
-            <Icon className={`${element.size} ${element.color}`} />
+            <Icon className={`${element.size} ${colorClass} drop-shadow-sm`} />
           </div>
         );
       })}
       
-      {/* Flow paths showing the security monitoring story */}
+      {/* Animated flow paths */}
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-        {flowPaths.map((path, index) => (
-          <path
-            key={`flow-${index}`}
-            d={path.path}
-            strokeWidth={path.stroke / 10}
-            fill="none"
-            className={path.color}
-            style={{ opacity: path.opacity }}
-            strokeDasharray="2,2"
-          />
-        ))}
+        {activeStoryline.paths.map((path, index) => {
+          const [x1, y1] = path.from;
+          const [x2, y2] = path.to;
+          const midX = (x1 + x2) / 2;
+          const midY = Math.min(y1, y2) - 2;
+          
+          return (
+            <path
+              key={`${activeStoryline.id}-path-${index}`}
+              d={`M ${x1} ${y1} Q ${midX} ${midY} ${x2} ${y2}`}
+              strokeWidth="0.15"
+              fill="none"
+              className={colors.pathStroke}
+              strokeDasharray="1,1"
+              style={{
+                animation: `drawPath 2s ease-in-out ${path.delay}s infinite`,
+              }}
+            />
+          );
+        })}
       </svg>
       
-      {/* Abstract artistic shapes */}
+      {/* Artistic shapes in corners and edges */}
       {artisticShapes.map((shape, index) => (
         <div
           key={`shape-${index}`}
-          className={`absolute border ${shape.color} ${
+          className={`absolute ${colors.shapeStroke} ${
             shape.type === 'circle' ? 'rounded-full' : 'rounded-lg'
-          }`}
+          } transition-opacity duration-1000`}
           style={{
-            left: shape.x,
-            top: shape.y,
-            width: shape.size,
-            height: shape.size,
-            transform: shape.rotation ? `rotate(${shape.rotation})` : undefined,
-            opacity: shape.opacity,
+            left: `${shape.x}%`,
+            top: `${shape.y}%`,
+            width: `${shape.size}px`,
+            height: `${shape.size}px`,
+            transform: `rotate(${shape.rotation}deg)`,
+            animation: `floatShape 6s ease-in-out ${index * 0.5}s infinite`,
           }}
         />
       ))}
       
-      {/* Graffiti-style artistic lines */}
-      <svg className="absolute inset-0 w-full h-full">
-        {graffittiLines.map((line, index) => (
-          <path
-            key={`graffiti-${index}`}
-            d={line.path}
-            strokeWidth={line.stroke}
-            fill="none"
-            className={line.color}
-            style={{ opacity: line.opacity }}
+      {/* Subtle network grid in empty spaces */}
+      <div className="absolute inset-0 opacity-[0.02] dark:opacity-[0.04]">
+        <div 
+          className="w-full h-full"
+          style={{
+            backgroundImage: `
+              linear-gradient(90deg, rgb(59 130 246 / 0.1) 1px, transparent 1px),
+              linear-gradient(180deg, rgb(59 130 246 / 0.1) 1px, transparent 1px)
+            `,
+            backgroundSize: '60px 60px',
+          }}
+        />
+      </div>
+      
+      {/* Storyline indicator */}
+      <div className="absolute bottom-4 right-4 flex space-x-2">
+        {storylines.map((_, index) => (
+          <div
+            key={index}
+            className={`w-2 h-2 rounded-full transition-all duration-500 ${
+              index === currentCycle 
+                ? 'bg-blue-400/60 dark:bg-blue-500/50' 
+                : 'bg-gray-300/40 dark:bg-gray-600/30'
+            }`}
           />
         ))}
-      </svg>
-      
-      {/* Subtle dot grid pattern */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]">
-        <div className="w-full h-full" style={{
-          backgroundImage: 'radial-gradient(circle, rgb(99 102 241) 1px, transparent 1px)',
-          backgroundSize: '50px 50px',
-        }} />
       </div>
     </div>
   );
