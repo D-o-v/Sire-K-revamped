@@ -2,11 +2,9 @@ import { motion } from 'framer-motion';
 import { 
   Mail, 
   Phone, 
-  Clock, 
   MapPin, 
   Calendar,
-  Zap,
-  Shield
+  Zap
 } from 'lucide-react';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { GlassCard } from '@/components/common/GlassCard';
@@ -19,11 +17,7 @@ import { useLocation } from '@/hooks/useLocation';
 
 
 
-const businessHours = [
-  { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM WAT' },
-  { day: 'Saturday', hours: '10:00 AM - 4:00 PM WAT' },
-  { day: 'Sunday', hours: 'Emergency Support Only' },
-];
+
 
 const faqs = [
   {

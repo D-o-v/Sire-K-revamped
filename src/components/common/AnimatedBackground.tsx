@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Smartphone, Shield, AlertTriangle, CheckCircle, Eye, Zap, Calendar, Bot, MessageSquare, Users, Building2, Headphones, Lock, Wifi, ArrowRight } from 'lucide-react';
+import { Smartphone, Shield, AlertTriangle, CheckCircle, Eye, Calendar, Bot, MessageSquare, Users, Building2, Headphones, Lock, Wifi } from 'lucide-react';
 
 // Multiple storylines with human elements
 const storylines = [
