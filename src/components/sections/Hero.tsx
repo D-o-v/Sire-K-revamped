@@ -7,9 +7,9 @@ import { GlassCard } from '@/components/common/GlassCard';
 import { WaterBorder } from '@/components/common/WaterBorder';
 
 const stats = [
-  { label: 'Enterprise Clients', value: '50+', icon: Users },
   { label: 'Uptime SLA', value: '99.9%', icon: Shield },
   { label: 'Load Time', value: '<3s', icon: Zap },
+  { label: 'Security First', value: '24/7', icon: Users },
 ];
 
 const floatingElements = [

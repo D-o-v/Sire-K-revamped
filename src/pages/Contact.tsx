@@ -60,11 +60,7 @@ const offices = [
   },
 ];
 
-const businessHours = [
-  { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM WAT' },
-  { day: 'Saturday', hours: '10:00 AM - 4:00 PM WAT' },
-  { day: 'Sunday', hours: 'Emergency Support Only' },
-];
+
 
 const faqs = [
   {
@@ -225,29 +221,7 @@ export function Contact() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="space-y-8"
               >
-                {/* Business Hours */}
-                <GlassCard>
-                  <div className="flex items-center space-x-3 mb-4">
-                    <Clock className="h-6 w-6 text-primary" />
-                    <h3 className="text-xl font-semibold">Business Hours</h3>
-                  </div>
-                  <div className="space-y-3">
-                    {businessHours.map((schedule) => (
-                      <div key={schedule.day} className="flex justify-between">
-                        <span className="text-muted-foreground">{schedule.day}</span>
-                        <span className="font-medium">{schedule.hours}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
-                    <div className="flex items-center space-x-2">
-                      <Shield className="h-4 w-4 text-emerald-500" />
-                      <span className="text-sm text-emerald-600 dark:text-emerald-400">
-                        Emergency support available 24/7 for enterprise clients
-                      </span>
-                    </div>
-                  </div>
-                </GlassCard>
+
 
                 {/* Offices */}
                 <GlassCard>

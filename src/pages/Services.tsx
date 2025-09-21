@@ -39,7 +39,7 @@ const services = {
       'Financial institutions securing voice channels',
       'Healthcare providers ensuring HIPAA compliance',
     ],
-    pricing: 'Enterprise pricing starting at $10,000/month',
+    pricing: 'Enterprise Solution',
     gradient: 'from-red-500 via-orange-500 to-yellow-500',
   },
   verev: {
@@ -71,7 +71,7 @@ const services = {
       'Spas scheduling appointments',
       'Event venues coordinating bookings',
     ],
-    pricing: 'SaaS pricing starting at $299/month per property',
+    pricing: 'SaaS Platform',
     gradient: 'from-purple-500 via-blue-500 to-cyan-500',
   },
 };
@@ -313,7 +313,7 @@ export function Services() {
               <div className="space-y-6">
                 <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
                 <p className="text-lg text-muted-foreground">
-                  Join industry leaders who trust Sire-K solutions to secure their operations and drive growth.
+                  Transform your business with enterprise-grade solutions designed for modern challenges.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link to="/contact">

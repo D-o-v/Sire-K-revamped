@@ -121,7 +121,7 @@ export function Solutions() {
           <GlassCard className="max-w-2xl mx-auto text-center">
             <h3 className="text-2xl font-bold mb-4">Ready to Transform Your Operations?</h3>
             <p className="text-muted-foreground mb-6">
-              Join leading enterprises who trust Sire-K to secure their communications and optimize their booking systems.
+              Transform your operations with enterprise-grade security and AI-powered solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact">

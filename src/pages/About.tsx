@@ -49,47 +49,28 @@ const values = [
 
 const timeline = [
   {
-    year: '2023',
-    title: 'Founded',
+    year: 'Phase 1',
+    title: 'Foundation',
     description: 'Sire-K Consulting established with a vision to secure voice communications and optimize booking systems.',
   },
   {
-    year: '2024',
+    year: 'Phase 2',
     title: 'VeSS Launch',
-    description: 'Released our flagship Voice & SMS Security platform, serving major telecom operators.',
+    description: 'Released our flagship Voice & SMS Security platform for enterprise telecommunications.',
   },
   {
-    year: '2024',
-    title: 'Verev Beta',
+    year: 'Phase 3',
+    title: 'Verev Platform',
     description: 'Launched Verev AI-powered reservations platform, transforming hospitality booking experiences.',
   },
   {
-    year: '2025',
+    year: 'Phase 4',
     title: 'Global Expansion',
-    description: 'Expanding our solutions across Africa and emerging markets with enterprise-grade security.',
+    description: 'Expanding our solutions across emerging markets with enterprise-grade security.',
   },
 ];
 
-const team = [
-  {
-    name: 'Dr. Sarah Chen',
-    role: 'Chief Technology Officer',
-    bio: '15+ years in telecom security, former lead at Cisco Systems. PhD in Computer Science from MIT.',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face',
-  },
-  {
-    name: 'Michael Rodriguez',
-    role: 'VP of Engineering',
-    bio: 'Former Amazon Web Services architect specializing in scalable voice infrastructure and AI systems.',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face',
-  },
-  {
-    name: 'Aisha Okafor',
-    role: 'Head of Product',
-    bio: 'Product strategy expert with deep hospitality tech experience. Former Expedia Group executive.',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face',
-  },
-];
+
 
 const process = [
   {
@@ -150,12 +131,7 @@ export function About() {
       "@type": "Organization",
       "name": "Sire-K Consulting",
       "description": "Leading provider of voice security and AI-powered booking solutions",
-      "foundingDate": "2023",
-      "founder": {
-        "@type": "Person",
-        "name": "Dr. Sarah Chen"
-      },
-      "numberOfEmployees": "25-50"
+      "industry": "Technology Consulting"
     }
   };
 
@@ -241,10 +217,10 @@ export function About() {
                 className="grid grid-cols-2 gap-6"
               >
                 {[
-                  { metric: '50+', label: 'Enterprise Clients' },
                   { metric: '99.9%', label: 'Uptime SLA' },
                   { metric: '<3s', label: 'Response Time' },
-                  { metric: '90%', label: 'Fraud Reduction' },
+                  { metric: '24/7', label: 'Monitoring' },
+                  { metric: 'AI', label: 'Powered' },
                 ].map((stat, index) => (
                   <GlassCard key={stat.label} className="text-center" delay={index * 0.1}>
                     <div className="text-3xl font-bold text-primary mb-2">{stat.metric}</div>
@@ -407,44 +383,7 @@ export function About() {
           <WaterBorder theme="violet" />
         </section>
 
-        {/* Team Leadership */}
-        <section className="py-24">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <SectionHeader
-              title="Leadership Team"
-              description="Industry veterans with deep expertise in telecommunications security and hospitality technology."
-            />
 
-            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-              {team.map((member, index) => (
-                <motion.div
-                  key={member.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                >
-                  <GlassCard className="text-center hover:scale-105">
-                    <div className="relative mb-6">
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        className="w-24 h-24 rounded-full mx-auto object-cover"
-                      />
-                      <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-r from-emerald-500 to-green-500 rounded-full flex items-center justify-center">
-                        <Award className="h-4 w-4 text-white" />
-                      </div>
-                    </div>
-                    <h3 className="text-xl font-semibold mb-1">{member.name}</h3>
-                    <p className="text-primary font-medium mb-3">{member.role}</p>
-                    <p className="text-sm text-muted-foreground">{member.bio}</p>
-                  </GlassCard>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-          <WaterBorder theme="blue" />
-        </section>
 
         {/* CTA Section */}
         <section className="py-24">
@@ -453,7 +392,7 @@ export function About() {
               <div className="space-y-6">
                 <h2 className="text-3xl font-bold">Ready to Work with Us?</h2>
                 <p className="text-lg text-muted-foreground">
-                  Join the enterprises who trust Sire-K to secure their communications and optimize their operations.
+                  Transform your business with enterprise-grade solutions designed for modern challenges.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link to="/contact">
