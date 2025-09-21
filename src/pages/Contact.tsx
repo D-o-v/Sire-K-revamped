@@ -60,7 +60,11 @@ const offices = [
   },
 ];
 
-
+const businessHours = [
+  { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM WAT' },
+  { day: 'Saturday', hours: '10:00 AM - 4:00 PM WAT' },
+  { day: 'Sunday', hours: 'Emergency Support Only' },
+];
 
 const faqs = [
   {

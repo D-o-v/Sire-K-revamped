@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArtisticCard } from '@/components/common/ArtisticCard';
-import { ArtisticSection } from '@/components/common/ArtisticSection';
+import { GlassCard } from '@/components/common/GlassCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { WaterBorder } from '@/components/common/WaterBorder';
 
@@ -43,12 +42,13 @@ const solutions = [
 
 export function Solutions() {
   return (
-    <ArtisticSection theme="mixed">
+    <section className="py-24 relative">
+      <div className="absolute inset-0 bg-gradient-to-br from-background to-muted/10" />
       <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           subtitle="Our Solutions"
-          title="Sire-K's enterprise solutions"
-          description="VeSS secures telecom infrastructure while Verev optimizes hospitality bookings — two specialized products for different industries."
+          title="Advanced technology for modern business"
+          description="VeSS for telecommunications security and Verev for hospitality reservations—enterprise-grade solutions designed for excellence."
         />
 
         <div className="mt-16 asymmetric-grid">
@@ -58,14 +58,15 @@ export function Solutions() {
               <motion.div
                 key={solution.id}
                 initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 1 + index * 0.2 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-100px' }}
+                transition={{ duration: 0.8, delay: index * 0.2 }}
                 className="group"
               >
-                <ArtisticCard accent={solution.id === 'vess' ? 'telecom' : 'booking'} className="h-full">
+                <GlassCard className="h-full">
                   {/* Header */}
                   <div className="relative overflow-hidden rounded-xl mb-6">
-                    <div className={`h-24 bg-gradient-to-r ${solution.gradient} opacity-20 group-hover:opacity-30 transition-opacity`} />
+                    <div className={`h-24 bg-gradient-to-r ${solution.gradient} opacity-15`} />
                     <div className="absolute top-4 left-4">
                       <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${solution.gradient} flex items-center justify-center`}>
                         <Icon className="h-6 w-6 text-white" />
@@ -74,7 +75,6 @@ export function Solutions() {
                     <div className="absolute top-4 right-4">
                       <Badge variant="glass">{solution.name}</Badge>
                     </div>
-
                   </div>
 
                   {/* Content */}
@@ -97,14 +97,14 @@ export function Solutions() {
                     {/* CTA */}
                     <div className="pt-4">
                       <Link to={solution.link}>
-                        <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                        <Button variant="outline" className="w-full">
                           Learn More
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       </Link>
                     </div>
                   </div>
-                </ArtisticCard>
+                </GlassCard>
               </motion.div>
             );
           })}
@@ -113,33 +113,34 @@ export function Solutions() {
         {/* Bottom CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 2 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           className="text-center mt-16"
         >
-          <ArtisticCard accent="neutral" className="max-w-2xl mx-auto text-center">
+          <GlassCard className="max-w-2xl mx-auto text-center">
             <h3 className="text-2xl font-bold mb-4">Ready to Transform Your Operations?</h3>
             <p className="text-muted-foreground mb-6">
-              Transform your operations with enterprise-grade security and AI-powered solutions.
+              Discover how our solutions can address your specific business challenges.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact">
-                <Button variant="gradient" className="magnetic-button">
+                <Button variant="default">
                   Request a Demo
                 </Button>
               </Link>
               <Link to="/services">
                 <Button variant="outline">
-                  Compare Solutions
+                  Explore Solutions
                 </Button>
               </Link>
             </div>
-          </ArtisticCard>
+          </GlassCard>
         </motion.div>
       </div>
       
       {/* Water border */}
       <WaterBorder theme="blue" />
-    </ArtisticSection>
+    </section>
   );
 }

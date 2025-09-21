@@ -1,9 +1,9 @@
-import { ArrowRight, Play, Shield, Zap, Users, Monitor, Cable } from 'lucide-react';
+import { ArrowRight, Play, Shield, Zap, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArtisticCard } from '@/components/common/ArtisticCard';
+import { GlassCard } from '@/components/common/GlassCard';
 import { WaterBorder } from '@/components/common/WaterBorder';
 
 const stats = [
@@ -17,13 +17,13 @@ const stats = [
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-blue-600/20 to-emerald-600/20 animate-gradient" />
+      {/* Clean gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/40 via-indigo-50/30 to-purple-50/40 dark:from-blue-950/20 dark:via-indigo-950/15 dark:to-purple-950/20" />
       
 
 
       <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-20">
-        <div className="text-center space-y-8 relative z-10">
+        <div className="text-center space-y-8">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -43,17 +43,16 @@ export function Hero() {
             className="space-y-4"
           >
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-              <span className="text-foreground">
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                 Secure communications.
               </span>
               <br />
-              <span className="text-foreground">
-                Smarter bookings.
+              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
+                Smart bookings.
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Sire-K delivers VeSS for telecom security and Verev for hospitality bookings — 
-              two specialized solutions engineered for enterprise success.
+              Sire-K delivers VeSS for telecommunications security and Verev for hospitality reservations.
             </p>
           </motion.div>
 
@@ -65,15 +64,15 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link to="/contact">
-              <Button variant="gradient" size="lg" className="text-lg px-8 py-6 magnetic-button">
+              <Button variant="default" size="lg" className="text-lg px-8 py-6">
                 Talk to Us
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
             <Link to="/services">
-              <Button variant="glass" size="lg" className="text-lg px-8 py-6 magnetic-button">
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6">
                 <Play className="mr-2 h-5 w-5" />
-                Explore Services
+                Explore Products
               </Button>
             </Link>
           </motion.div>
@@ -88,7 +87,7 @@ export function Hero() {
             {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
-                <ArtisticCard key={stat.label} delay={0.1 * index} accent="neutral" className="text-center">
+                <GlassCard key={stat.label} delay={0.1 * index} className="text-center">
                   <div className="flex items-center justify-center mb-3">
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
@@ -98,7 +97,7 @@ export function Hero() {
                   <div className="text-sm text-muted-foreground">
                     {stat.label}
                   </div>
-                </ArtisticCard>
+                </GlassCard>
               );
             })}
           </motion.div>
@@ -106,7 +105,7 @@ export function Hero() {
       </div>
       
       {/* Water border */}
-      <WaterBorder theme="gradient" />
+      <WaterBorder theme="blue" />
     </section>
   );
 }

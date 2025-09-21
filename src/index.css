@@ -3,127 +3,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Artistic animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes draw-line {
-  0% { stroke-dashoffset: 100; }
-  100% { stroke-dashoffset: 0; }
-}
-
-@keyframes fade-in-up {
-  0% { 
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-draw {
-  stroke-dasharray: 100;
-  animation: draw-line 2s ease-in-out forwards;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-/* Artistic elements */
-.graffiti-line {
-  position: relative;
-}
-
-.graffiti-line::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: -20px;
-  width: 40px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.3), transparent);
-  transform: translateY(-50%) rotate(-15deg);
-}
-
-/* Clean scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--foreground) / 0.2);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--foreground) / 0.3);
-}
-
-/* Artistic hover effects */
-.hover-artistic {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hover-artistic:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
 :root {
-  --background: 240 10% 3.9%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 212 100% 50%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --ring: 212 100% 50%;
+  --background: 224 15% 8%;
+  --foreground: 210 20% 98%;
+  --card: 224 15% 8%;
+  --card-foreground: 210 20% 98%;
+  --popover: 224 15% 8%;
+  --popover-foreground: 210 20% 98%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 210 20% 98%;
+  --secondary: 224 10% 15%;
+  --secondary-foreground: 210 20% 98%;
+  --muted: 224 10% 15%;
+  --muted-foreground: 215 16% 65%;
+  --accent: 224 10% 15%;
+  --accent-foreground: 210 20% 98%;
+  --destructive: 0 63% 31%;
+  --destructive-foreground: 210 20% 98%;
+  --border: 224 10% 15%;
+  --input: 224 10% 15%;
+  --ring: 217 91% 60%;
 }
 
 .light {
   --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  --foreground: 224 15% 8%;
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --card-foreground: 224 15% 8%;
   --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 212 100% 50%;
+  --popover-foreground: 224 15% 8%;
+  --primary: 217 91% 60%;
   --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 224 15% 8%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 46%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 224 15% 8%;
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 212 100% 50%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 217 91% 60%;
 }
 
 * {
@@ -137,7 +58,7 @@ body {
 
 .animate-gradient {
   background-size: 200% 200%;
-  animation: gradientShift 8s ease-in-out infinite;
+  animation: gradientShift 12s ease-in-out infinite;
 }
 
 @keyframes gradientShift {
@@ -147,26 +68,15 @@ body {
 
 @keyframes waterFlow {
   0%, 100% { transform: translateX(0) scaleY(1); }
-  25% { transform: translateX(-10px) scaleY(1.1); }
-  50% { transform: translateX(5px) scaleY(0.9); }
-  75% { transform: translateX(-5px) scaleY(1.05); }
+  50% { transform: translateX(2px) scaleY(1.02); }
 }
 
 .water-animation {
-  animation: waterFlow 6s ease-in-out infinite;
-}
-
-.magnetic-button {
-  transition: transform 0.2s ease-out;
-}
-
-.magnetic-button:hover {
-  transform: translate(var(--mouse-x, 0), var(--mouse-y, 0)) scale(1.05);
+  animation: waterFlow 8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-gradient,
-  .magnetic-button,
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
