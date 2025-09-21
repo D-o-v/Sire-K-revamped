@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { GlassCard } from '@/components/common/GlassCard';
+import { ArtisticCard } from '@/components/common/ArtisticCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { WaterBorder } from '@/components/common/WaterBorder';
 
@@ -122,8 +122,8 @@ export function Services() {
           <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
               subtitle="Our Solutions"
-              title="Powerful platforms for modern enterprises"
-              description="Choose the right solution for your business needs, or implement both for comprehensive digital transformation."
+              title="Enterprise solutions by Sire-K"
+              description="VeSS for telecom security and Verev for hospitality bookings — specialized products for different industries."
             />
           </div>
           <WaterBorder theme="violet" />
@@ -140,9 +140,8 @@ export function Services() {
                     {/* Content */}
                     <motion.div
                       initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: '-100px' }}
-                      transition={{ duration: 0.8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8, delay: 1 + index * 0.3 }}
                       className="space-y-6"
                     >
                       <div className="flex items-center space-x-4">
@@ -182,11 +181,10 @@ export function Services() {
                     {/* Visual/Stats */}
                     <motion.div
                       initial={{ opacity: 0, x: index % 2 === 0 ? 40 : -40 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: '-100px' }}
-                      transition={{ duration: 0.8, delay: 0.2 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8, delay: 1.2 + index * 0.3 }}
                     >
-                      <GlassCard className="text-center">
+                      <ArtisticCard accent={service.id === 'vess' ? 'telecom' : 'booking'} className="text-center">
                         <div className="space-y-6">
                           <div className={`h-32 rounded-xl bg-gradient-to-r ${service.gradient} opacity-20 flex items-center justify-center`}>
                             <Icon className="h-16 w-16 text-foreground" />
@@ -202,11 +200,11 @@ export function Services() {
                             ))}
                           </div>
 
-                          <div className="pt-4 border-t border-white/10">
+                          <div className="pt-4 border-t border-border/20">
                             <p className="text-sm font-medium text-primary">{service.pricing}</p>
                           </div>
                         </div>
-                      </GlassCard>
+                      </ArtisticCard>
                     </motion.div>
                   </div>
                 </div>
@@ -234,11 +232,11 @@ export function Services() {
                 </TabsList>
 
                 <TabsContent value="comparison" className="mt-8">
-                  <GlassCard>
+                  <ArtisticCard accent="neutral">
                     <div className="overflow-x-auto">
                       <table className="w-full">
                         <thead>
-                          <tr className="border-b border-white/10">
+                          <tr className="border-b border-border/20">
                             <th className="text-left py-4 px-4">Feature</th>
                             <th className="text-center py-4 px-4">VeSS</th>
                             <th className="text-center py-4 px-4">Verev</th>
@@ -246,7 +244,7 @@ export function Services() {
                         </thead>
                         <tbody>
                           {comparisonData.map((row) => (
-                            <tr key={row.feature} className="border-b border-white/5">
+                            <tr key={row.feature} className="border-b border-border/10">
                               <td className="py-4 px-4 font-medium">{row.feature}</td>
                               <td className="py-4 px-4 text-center">{row.vess}</td>
                               <td className="py-4 px-4 text-center">{row.verev}</td>
@@ -255,13 +253,13 @@ export function Services() {
                         </tbody>
                       </table>
                     </div>
-                  </GlassCard>
+                  </ArtisticCard>
                 </TabsContent>
 
                 <TabsContent value="use-cases" className="mt-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {Object.values(services).map((service) => (
-                      <GlassCard key={service.id}>
+                      <ArtisticCard key={service.id} accent={service.id === 'vess' ? 'telecom' : 'booking'}>
                         <h3 className="text-xl font-semibold mb-4">{service.name} Use Cases</h3>
                         <ul className="space-y-3">
                           {service.useCases.map((useCase) => (
@@ -271,7 +269,7 @@ export function Services() {
                             </li>
                           ))}
                         </ul>
-                      </GlassCard>
+                      </ArtisticCard>
                     ))}
                   </div>
                 </TabsContent>
@@ -285,7 +283,7 @@ export function Services() {
                     ].map((step) => {
                       const Icon = step.icon;
                       return (
-                        <GlassCard key={step.title}>
+                        <ArtisticCard key={step.title} accent="neutral">
                           <div className="text-center space-y-4">
                             <div className="w-12 h-12 mx-auto bg-gradient-to-r from-violet-600 to-blue-600 rounded-full flex items-center justify-center">
                               <Icon className="h-6 w-6 text-white" />
@@ -295,7 +293,7 @@ export function Services() {
                               <p className="text-sm text-muted-foreground">{step.description}</p>
                             </div>
                           </div>
-                        </GlassCard>
+                        </ArtisticCard>
                       );
                     })}
                   </div>
@@ -309,7 +307,7 @@ export function Services() {
         {/* CTA Section */}
         <section className="py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <GlassCard className="text-center max-w-4xl mx-auto">
+            <ArtisticCard accent="neutral" className="text-center max-w-4xl mx-auto">
               <div className="space-y-6">
                 <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
                 <p className="text-lg text-muted-foreground">
@@ -324,7 +322,7 @@ export function Services() {
 
                 </div>
               </div>
-            </GlassCard>
+            </ArtisticCard>
           </div>
           <WaterBorder theme="gradient" />
         </section>

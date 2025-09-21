@@ -9,7 +9,7 @@ import { Contact } from '@/pages/Contact';
 import { NotFound } from '@/pages/NotFound';
 import { Privacy } from '@/pages/Legal/Privacy';
 import { Terms } from '@/pages/Legal/Terms';
-import { AnimatedBackground } from '@/components/common/AnimatedBackground';
+import { StoryCanvas } from '@/components/common/StoryCanvas';
 import { ScrollToTop } from '@/components/common/ScrollToTop';
 import { ScrollToTopOnRoute } from '@/components/common/ScrollToTopOnRoute';
 
@@ -19,7 +19,7 @@ function App() {
       <Router>
         <div className="min-h-screen bg-background text-foreground">
           <ScrollToTopOnRoute />
-          <AnimatedBackground />
+          <StoryCanvas />
           <Header />
           <Routes>
             <Route path="/" element={<Home />} />

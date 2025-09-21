@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Hero } from '@/components/sections/Hero';
 import { Solutions } from '@/components/sections/Solutions';
-import { AnimatedBackground } from '@/components/common/AnimatedBackground';
+
 
 export function Home() {
   return (
@@ -44,7 +44,7 @@ export function Home() {
         </script>
       </Helmet>
 
-      <AnimatedBackground />
+
       
       <main className="relative z-10">
         <Hero />

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { GlassCard } from '@/components/common/GlassCard';
+import { ArtisticCard } from '@/components/common/ArtisticCard';
 import { WaterBorder } from '@/components/common/WaterBorder';
 
 const stats = [
@@ -12,11 +12,7 @@ const stats = [
   { label: 'Security First', value: '24/7', icon: Users },
 ];
 
-const floatingElements = [
-  { icon: Shield, className: 'top-20 right-20 animate-float', delay: 0 },
-  { icon: Monitor, className: 'top-40 left-10 animate-float', delay: 1 },
-  { icon: Cable, className: 'bottom-32 right-10 animate-float', delay: 2 },
-];
+
 
 export function Hero() {
   return (
@@ -24,26 +20,10 @@ export function Hero() {
       {/* Animated gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-blue-600/20 to-emerald-600/20 animate-gradient" />
       
-      {/* Floating elements */}
-      {floatingElements.map((element, index) => {
-        const Icon = element.icon;
-        return (
-          <motion.div
-            key={index}
-            className={`absolute hidden lg:block ${element.className}`}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.6, scale: 1 }}
-            transition={{ delay: element.delay, duration: 0.8, ease: 'easeOut' }}
-          >
-            <div className="glass rounded-full p-4">
-              <Icon className="h-6 w-6 text-primary" />
-            </div>
-          </motion.div>
-        );
-      })}
+
 
       <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-20">
-        <div className="text-center space-y-8">
+        <div className="text-center space-y-8 relative z-10">
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -63,19 +43,17 @@ export function Hero() {
             className="space-y-4"
           >
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-              <span className="bg-gradient-to-r from-violet-600 via-blue-600 to-emerald-600 bg-clip-text text-transparent">
-                Secure voice.
+              <span className="text-foreground">
+                Secure communications.
               </span>
               <br />
-              <span className="bg-gradient-to-r from-blue-600 via-emerald-600 to-violet-600 bg-clip-text text-transparent">
+              <span className="text-foreground">
                 Smarter bookings.
               </span>
-              <br />
-              <span className="text-foreground">One platform.</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Sire-K helps carriers and operators harden voice and messaging while unlocking
-              AI-driven booking experiences for real-world revenue.
+              Sire-K delivers VeSS for telecom security and Verev for hospitality bookings — 
+              two specialized solutions engineered for enterprise success.
             </p>
           </motion.div>
 
@@ -110,7 +88,7 @@ export function Hero() {
             {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
-                <GlassCard key={stat.label} delay={0.1 * index} className="text-center">
+                <ArtisticCard key={stat.label} delay={0.1 * index} accent="neutral" className="text-center">
                   <div className="flex items-center justify-center mb-3">
                     <Icon className="h-6 w-6 text-primary" />
                   </div>
@@ -120,7 +98,7 @@ export function Hero() {
                   <div className="text-sm text-muted-foreground">
                     {stat.label}
                   </div>
-                </GlassCard>
+                </ArtisticCard>
               );
             })}
           </motion.div>

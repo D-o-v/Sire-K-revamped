@@ -14,7 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { GlassCard } from '@/components/common/GlassCard';
+import { ArtisticCard } from '@/components/common/ArtisticCard';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { WaterBorder } from '@/components/common/WaterBorder';
 import { Link } from 'react-router-dom';
@@ -174,17 +174,18 @@ export function About() {
           <WaterBorder theme="gradient" />
         </section>
 
+
         {/* Mission & Vision */}
-        <section className="py-24">
+        <section className="py-24 ">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="asymmetric-grid items-center">
               <motion.div
                 initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 1 }}
                 className="space-y-8"
               >
+               
                 <div className="space-y-6">
                   <h2 className="text-3xl font-bold">Our Mission</h2>
                   <p className="text-lg text-muted-foreground leading-relaxed">
@@ -211,9 +212,8 @@ export function About() {
 
               <motion.div
                 initial={{ opacity: 0, x: 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 1.2 }}
                 className="grid grid-cols-2 gap-6"
               >
                 {[
@@ -222,10 +222,10 @@ export function About() {
                   { metric: '24/7', label: 'Monitoring' },
                   { metric: 'AI', label: 'Powered' },
                 ].map((stat, index) => (
-                  <GlassCard key={stat.label} className="text-center" delay={index * 0.1}>
+                  <ArtisticCard key={stat.label} accent="neutral" className="text-center" delay={index * 0.1}>
                     <div className="text-3xl font-bold text-primary mb-2">{stat.metric}</div>
                     <div className="text-sm text-muted-foreground">{stat.label}</div>
-                  </GlassCard>
+                  </ArtisticCard>
                 ))}
               </motion.div>
             </div>
@@ -249,11 +249,10 @@ export function About() {
                   <motion.div
                     key={value.title}
                     initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 2 + index * 0.1 }}
                   >
-                    <GlassCard className="h-full hover:scale-105">
+                    <ArtisticCard accent={['telecom', 'booking', 'neutral', 'telecom'][index % 4] as any} className="h-full">
                       <div className="flex items-start space-x-4">
                         <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${value.gradient} flex items-center justify-center flex-shrink-0`}>
                           <Icon className="h-6 w-6 text-white" />
@@ -263,7 +262,7 @@ export function About() {
                           <p className="text-muted-foreground">{value.description}</p>
                         </div>
                       </div>
-                    </GlassCard>
+                    </ArtisticCard>
                   </motion.div>
                 );
               })}
@@ -282,21 +281,34 @@ export function About() {
 
             <div className="mt-16">
               <div className="relative">
-                <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-violet-600 via-blue-600 to-emerald-600"></div>
+                <svg className="absolute left-4 top-0 bottom-0 w-8 h-full">
+                  <path
+                    d="M4,0 Q8,50 4,100 T4,200 Q8,250 4,300 T4,400"
+                    fill="none"
+                    stroke="url(#timelineGradient)"
+                    strokeWidth="2"
+                  />
+                  <defs>
+                    <linearGradient id="timelineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="rgb(139, 92, 246)" />
+                      <stop offset="50%" stopColor="rgb(59, 130, 246)" />
+                      <stop offset="100%" stopColor="rgb(16, 185, 129)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
                 <div className="space-y-12">
                   {timeline.map((item, index) => (
                     <motion.div
                       key={item.year}
                       initial={{ opacity: 0, x: -40 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: index * 0.1 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.6, delay: 3 + index * 0.1 }}
                       className="relative pl-12"
                     >
                       <div className="absolute left-0 w-8 h-8 bg-gradient-to-r from-violet-600 to-blue-600 rounded-full flex items-center justify-center">
                         <div className="w-3 h-3 bg-white rounded-full"></div>
                       </div>
-                      <GlassCard>
+                      <ArtisticCard accent="neutral">
                         <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
                           <Badge variant="glass" className="w-fit">{item.year}</Badge>
                           <div>
@@ -304,7 +316,7 @@ export function About() {
                             <p className="text-muted-foreground mt-1">{item.description}</p>
                           </div>
                         </div>
-                      </GlassCard>
+                      </ArtisticCard>
                     </motion.div>
                   ))}
                 </div>
@@ -341,7 +353,7 @@ export function About() {
                       value={phase.phase.toLowerCase()}
                       className="mt-8"
                     >
-                      <GlassCard>
+                      <ArtisticCard accent="telecom">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                           <div className="space-y-6">
                             <div className="flex items-center space-x-4">
@@ -373,7 +385,7 @@ export function About() {
                             </ul>
                           </div>
                         </div>
-                      </GlassCard>
+                      </ArtisticCard>
                     </TabsContent>
                   );
                 })}
@@ -388,7 +400,7 @@ export function About() {
         {/* CTA Section */}
         <section className="py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <GlassCard className="text-center max-w-4xl mx-auto">
+            <ArtisticCard accent="neutral" className="text-center max-w-4xl mx-auto">
               <div className="space-y-6">
                 <h2 className="text-3xl font-bold">Ready to Work with Us?</h2>
                 <p className="text-lg text-muted-foreground">
@@ -408,7 +420,7 @@ export function About() {
                   </Link>
                 </div>
               </div>
-            </GlassCard>
+            </ArtisticCard>
           </div>
           <WaterBorder theme="gradient" />
         </section>
